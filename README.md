@@ -1,239 +1,325 @@
-## **Development of a Prompt-Based Personal Productivity Assistant Using ChatGPT**
+# Exno.7-Develop a prompt-based application tailored to their personal needs, fostering creativity and practical problem-solving skills while leveraging the capabilities of large language models.
 
-**Date:** 05-12-2026
+### Date: 10.12.2026
+### Name : SWETHA K
+### Register No: 212225040450
+---
 
-**Register No.:** 212225040450
+## Aim
 
-**AI Tools Required:**
+To develop a prompt-based application using ChatGPT and demonstrate how to create a personal productivity assistant to organize daily tasks, schedule reminders, suggest wellness tips, and answer general queries using natural language interaction.
 
-- ChatGPT (Large Language Model)
-- Web Browser
-- Text Editor (for recording prompts and outputs)
+---
 
-**Aim:**
+## AI Tools Required
 
-To develop a prompt-based application using ChatGPT that helps users organize their daily tasks, schedule reminders, generate wellness suggestions, and answer general queries by using different levels of prompt engineering techniques.
+- ChatGPT
+- Python
+- Tkinter
+- VS Code
 
-**Explanation:**
+---
 
-A prompt-based application is an application that uses instructions or prompts to interact with a Large Language Model (LLM). In this experiment, ChatGPT is used to develop a Personal Productivity Assistant that helps users manage their daily activities.
+## Explanation
 
-The assistant accepts natural language inputs and provides suitable responses based on the user's requirements. Different prompting techniques are used to improve the accuracy, clarity, and usefulness of the responses.
+## Prompt
 
-**Features of the Personal Productivity Assistant:**
+Design a personal productivity assistant that can help manage daily tasks, schedule reminders, suggest wellness tips, and answer general queries. The assistant should interact using natural language and be adaptable to the user’s changing preferences over time.
 
-1. **Daily Task Manager:**
-   - Accepts daily tasks through natural language.
-   - Organizes tasks based on priority and deadlines.
-   - Provides a summary of completed and pending tasks.
-2. **Smart Scheduler:**
-   - Helps plan daily activities.
-   - Identifies overlapping tasks.
-   - Suggests suitable time slots for activities.
-3. **Wellness Tips Generator:**
-   - Suggests healthy habits such as drinking water and exercising.
-   - Provides reminders for screen-time breaks.
-   - Generates simple daily wellness suggestions.
-4. **General Query Assistant:**
-   - Answers general questions.
-   - Provides useful information and suggestions.
-   - Helps users with academic and personal activities.
+---
 
-**Procedure:**
+## Procedure
 
-**Step 1: Define the Requirements**
+1. Defined the core requirements of a personal productivity assistant.
+2. Constructed prompts for managing tasks, reminders, wellness tips, and user queries using ChatGPT.
+3. Developed a simple GUI-based application using Python and Tkinter.
+4. Simulated natural user interaction through buttons and input fields.
+5. Added task management, reminders, wellness suggestions, and summary generation.
+6. Displayed outputs and responses based on user interactions.
 
-Identify the main requirements of the Personal Productivity Assistant, such as task management, scheduling, wellness suggestions, and answering general queries.
+---
 
-**Step 2: Construct Basic Prompt**
+## Python Code
 
-Create a simple prompt to define the role of the assistant.
+```python
+# Personal Productivity Assistant with UI
 
-**Prompt 1 – Simple Prompt:**
+import tkinter as tk
+from tkinter import messagebox
 
+tasks = []
+
+# Add Task
+def add_task():
+
+    task = task_entry.get()
+    priority = priority_entry.get()
+
+    if task == "" or priority == "":
+        messagebox.showwarning("Warning", "Please enter all details")
+        return
+
+    task_data = {
+        "task": task,
+        "priority": priority,
+        "completed": False
+    }
+
+    tasks.append(task_data)
+
+    output_box.insert(tk.END, f"Task Added: {task}\n")
+
+    task_entry.delete(0, tk.END)
+    priority_entry.delete(0, tk.END)
+
+# View Tasks
+def view_tasks():
+
+    output_box.insert(tk.END, "\n===== TASK LIST =====\n")
+
+    if len(tasks) == 0:
+        output_box.insert(tk.END, "No tasks available\n")
+        return
+
+    for i, task in enumerate(tasks):
+
+        status = "Completed" if task["completed"] else "Pending"
+
+        output_box.insert(
+            tk.END,
+            f"{i+1}. {task['task']} | Priority: {task['priority']} | Status: {status}\n"
+        )
+
+# Complete Task
+def complete_task():
+
+    try:
+
+        number = int(task_number_entry.get())
+
+        if number >= 1 and number <= len(tasks):
+
+            tasks[number - 1]["completed"] = True
+
+            output_box.insert(
+                tk.END,
+                f"Task {number} marked as completed\n"
+            )
+
+        else:
+            messagebox.showerror("Error", "Invalid task number")
+
+    except:
+        messagebox.showerror("Error", "Enter valid number")
+
+# Wellness Tip
+def wellness_tip():
+
+    output_box.insert(
+        tk.END,
+        "\nWellness Tip: Drink enough water and take short breaks.\n"
+    )
+
+# Assistant Query
+def assistant_query():
+
+    query = query_entry.get().lower()
+
+    if "study" in query:
+        response = "Use Pomodoro technique and avoid distractions."
+
+    elif "stress" in query:
+        response = "Take breaks and practice mindfulness."
+
+    else:
+        response = "I am here to improve your productivity."
+
+    output_box.insert(
+        tk.END,
+        f"\nAssistant Response: {response}\n"
+    )
+
+# Daily Summary
+def daily_summary():
+
+    total = len(tasks)
+
+    completed = 0
+
+    for task in tasks:
+
+        if task["completed"]:
+            completed += 1
+
+    pending = total - completed
+
+    output_box.insert(
+        tk.END,
+        f"\n===== DAILY SUMMARY =====\n"
+    )
+
+    output_box.insert(
+        tk.END,
+        f"Total Tasks: {total}\nCompleted Tasks: {completed}\nPending Tasks: {pending}\n"
+    )
+
+# Main Window
+root = tk.Tk()
+
+root.title("Personal Productivity Assistant")
+
+root.geometry("700x600")
+
+# Heading
+heading = tk.Label(
+    root,
+    text="Personal Productivity Assistant",
+    font=("Arial", 18, "bold")
+)
+
+heading.pack(pady=10)
+
+# Task Input
+tk.Label(root, text="Enter Task").pack()
+
+task_entry = tk.Entry(root, width=50)
+task_entry.pack()
+
+# Priority Input
+tk.Label(root, text="Enter Priority").pack()
+
+priority_entry = tk.Entry(root, width=50)
+priority_entry.pack()
+
+# Add Button
+add_button = tk.Button(
+    root,
+    text="Add Task",
+    command=add_task,
+    bg="lightblue"
+)
+
+add_button.pack(pady=5)
+
+# View Button
+view_button = tk.Button(
+    root,
+    text="View Tasks",
+    command=view_tasks,
+    bg="lightgreen"
+)
+
+view_button.pack(pady=5)
+
+# Complete Task
+tk.Label(root, text="Task Number").pack()
+
+task_number_entry = tk.Entry(root, width=20)
+task_number_entry.pack()
+
+complete_button = tk.Button(
+    root,
+    text="Complete Task",
+    command=complete_task,
+    bg="orange"
+)
+
+complete_button.pack(pady=5)
+
+# Wellness Button
+wellness_button = tk.Button(
+    root,
+    text="Wellness Tip",
+    command=wellness_tip,
+    bg="pink"
+)
+
+wellness_button.pack(pady=5)
+
+# Query Section
+tk.Label(root, text="Ask Query").pack()
+
+query_entry = tk.Entry(root, width=50)
+query_entry.pack()
+
+query_button = tk.Button(
+    root,
+    text="Ask Assistant",
+    command=assistant_query,
+    bg="yellow"
+)
+
+query_button.pack(pady=5)
+
+# Summary Button
+summary_button = tk.Button(
+    root,
+    text="Daily Summary",
+    command=daily_summary,
+    bg="violet"
+)
+
+summary_button.pack(pady=5)
+
+# Output Box
+output_box = tk.Text(root, height=15, width=80)
+
+output_box.pack(pady=10)
+
+root.mainloop()
 ```
-Create a personal productivity assistant
-that helps me manage my daily tasks,
-schedule activities and provide wellness tips.
-```
 
-**Output:**
+---
 
-```
-Hello! I am your Personal Productivity Assistant.
-I can help you organize your daily tasks,
-plan your schedule and provide wellness tips.
-How can I help you today?
-```
+## EXPECTED OUTPUT
 
-**Step 3: Develop an Advanced Prompt**
+### Personal Productivity Assistant Features
 
-Use role-based prompting and provide clear instructions to improve the assistant's responses.
+### 1. Daily Task Manager
+- Accept tasks using natural language
+- Organize tasks by priority
+- Display pending and completed tasks
+- Generate daily summaries
 
-**Prompt 2 – Role-Based Prompt:**
+### 2. Smart Scheduler
+- Allow reminder and scheduling support
+- Help users organize activities efficiently
+- Improve time management
 
-```
-Act as a professional personal productivity
-assistant. Help me organize my daily tasks
-according to priority and deadlines.
-Suggest suitable schedules and provide
-useful wellness tips.
-Give responses in a simple and organized format.
-```
+### 3. Wellness Tips Generator
+- Suggest hydration reminders
+- Recommend screen-time breaks
+- Provide healthy productivity tips
 
-**Output:**
+### 4. Query Assistant
+- Answer productivity-related queries
+- Suggest study techniques and focus strategies
 
-```
-Personal Productivity Assistant
+---
 
-Today's Tasks:
-1. Complete DBMS assignment – High Priority
-2. Study Image Processing – Medium Priority
-3. Revise Python programming – High Priority
+## Output 
 
-Wellness Tips:
-- Drink enough water.
-- Take short breaks while studying.
-- Exercise for at least 20 minutes.
-```
+### Main Interface
 
-**Step 4: Implement Task Management**
+<img width="700" height="600" alt="image" src="https://github.com/user-attachments/assets/b9efc22d-f90f-4a0b-bf3e-a6d52e51be85" />
 
-Create a prompt that accepts user tasks and organizes them based on priority and time.
+### Assistant Query Response
 
-**Prompt 3 – Task Management Prompt:**
+<img width="700" height="600" alt="Screenshot 2026-05-13 135743" src="https://github.com/user-attachments/assets/cbf59b56-14ef-4d9f-9743-72b5b7a1c11c" />
 
-```
-Organize my daily tasks based on priority
-and time.
+### Daily Summary
 
-Tasks:
-- Complete assignment by 5 PM.
-- Study DBMS for one hour.
-- Attend college at 9 AM.
-- Revise programming for 30 minutes.
+<img width="700" height="600" alt="Screenshot 2026-05-13 140033" src="https://github.com/user-attachments/assets/ce292e37-a87b-458c-9607-b0a910e44522" />
 
-Display the tasks in a timetable format.
-```
 
-**Output:**
+---
 
-| Time    | Activity            |
-| ------- | ------------------- |
-| 9:00 AM | Attend college      |
-| 3:00 PM | Study DBMS          |
-| 4:00 PM | Revise programming  |
-| 5:00 PM | Complete assignment |
 
-**Step 5: Implement Smart Scheduling**
 
-Create a prompt to identify overlapping activities and suggest suitable time slots.
+## Result
 
-**Prompt 4 – Smart Scheduler:**
-
-```
-Act as a smart scheduling assistant.
-Check my daily activities for overlapping
-schedules and suggest suitable time slots.
-If two tasks overlap, recommend an alternative
-schedule.
-```
-
-**Output:**
-
-```
-Schedule Analysis:
-
-No overlapping activities were found.
-
-Suggested Action:
-Follow the planned timetable and complete
-each activity within its allotted time.
-```
-
-**Step 6: Generate Wellness Suggestions**
-
-Create a prompt to generate useful wellness tips.
-
-**Prompt 5 – Wellness Prompt:**
-
-```
-Act as a wellness assistant.
-Suggest five simple daily wellness tips
-for a college student to maintain a healthy
-lifestyle while studying.
-```
-
-**Output:**
-
-```
-Daily Wellness Tips:
-
-1. Drink sufficient water.
-2. Sleep for 7-9 hours.
-3. Take breaks during long study sessions.
-4. Perform simple physical exercises.
-5. Eat healthy and balanced meals.
-```
-
-**Step 7: Adapt Responses Based on User Preferences**
-
-Use an advanced prompt to make the assistant adapt its suggestions based on user feedback.
-
-**Prompt 6 – Personalized Prompt:**
-
-```
-You are my personal productivity assistant.
-I prefer studying in the evening and taking
-short breaks after every study session.
-
-Remember these preferences during this
-conversation and suggest a suitable daily
-timetable based on them.
-```
-
-**Output:**
-
-```
-Personalized Daily Schedule:
-
-5:00 PM - Study DBMS
-6:00 PM - Take a short break
-6:15 PM - Practice programming
-7:15 PM - Take a short break
-7:30 PM - Complete assignments
-
-Your schedule is arranged according to
-your preferred evening study time.
-```
-
-**Step 8: Simulate User Interaction**
-
-Interact with ChatGPT by entering natural language commands and observe the generated responses. Collect user feedback and modify the prompts to improve the assistant.
-
-**Expected Output:**
-
-**Personal Productivity Assistant Features:**
-
-- Daily Task Manager: Accepts tasks through natural language and organizes them based on priority and deadlines.
-- Smart Scheduler: Plans activities, detects overlapping schedules, and suggests free time slots.
-- Wellness Tips Generator: Provides daily suggestions related to hydration, exercise, sleep, and screen-time breaks.
-- Personalized Assistant: Adapts its responses according to user preferences and feedback.
-- General Query Assistant: Answers questions and provides useful information.
-
-**Result:**
-
-Thus, a prompt-based Personal Productivity Assistant was successfully designed using ChatGPT. Different prompting techniques, including simple prompting, role-based prompting, task-specific prompting, and personalized prompting, were implemented and tested.
-
-The experiment helped in understanding how Large Language Models can be used to organize daily activities, manage tasks, plan schedules, and provide personalized suggestions through effective prompt engineering.
-
-&#x20;Share experiment
-
-**Important for getting marks:**
-
-- Write all six prompts and their corresponding outputs.
-- Underline the headings such as Aim, Procedure, Expected Output and Result.
-- Include the timetable output neatly.
-- If your sir asks for a practical demonstration, enter the prompts one by one in ChatGPT and show the generated outputs.
-
-**Note:** The reminder and scheduling features here demonstrate planning through ChatGPT prompts. Actual automatic notifications require a connected reminder or calendar service.
+The lab exercise resulted in the successful creation of a prototype personal productivity assistant powered by prompt-based interaction. The experiment helped in:
+- Understanding prompt engineering techniques
+- Developing creativity and problem-solving skills
+- Implementing real-world AI-based applications
+- Exploring the usefulness of large language models in productivity management
